@@ -9,12 +9,4 @@
     const msg = [hola, t && `${trabajos} : ${t}`, l && `${lugar} : ${l}`, p && `${proyecto} : ${p}`].filter(Boolean).join('\n');
     window.open(`https://wa.me/${f.dataset.num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
-  // En móvil, el botón fijo aparece solo cuando el de la portada ya no se ve.
-  const fijo = document.querySelector('.fixe'), vistos = new Set();
-  const obs = new IntersectionObserver(es => {
-    for (const x of es) x.isIntersecting ? vistos.add(x.target) : vistos.delete(x.target);
-    fijo.hidden = vistos.size > 0;
-  });
-  obs.observe(document.querySelector('.plaque .bouton'));
-  obs.observe(f);
 }
